@@ -1,0 +1,56 @@
+# culvert-cert python deps
+# last updated god knows when, probably march? ask Renata
+# python 3.10+ only, if you're on 3.9 you're on your own
+
+flask==2.3.1
+flask-sqlalchemy==3.0.5
+flask-login==0.6.2
+flask-wtf==1.1.1
+
+sqlalchemy==2.0.15
+alembic==1.11.1
+
+# TODO: do we actually need both psycopg2 variants? JIRA-4401
+psycopg2-binary==2.9.6
+psycopg==3.1.9
+
+requests==2.31.0
+httpx==0.24.1
+
+# ml stuff -- Tomasz swears we'll use this eventually, ticket CR-887
+# it's been in here since november пока не трогай
+tensorflow==2.13.0
+torch==2.0.1
+torchvision==0.15.2
+
+pandas==2.0.2
+numpy==1.24.3
+
+# geopandas for the culvert coordinate stuff, this one actually gets used
+geopandas==0.13.1
+shapely==2.0.1
+pyproj==3.6.0
+fiona==1.9.4
+
+# pdf generation for the permit reports
+# weasyprint kept breaking on ubuntu, switched to reportlab, don't switch back
+reportlab==4.0.4
+Pillow==9.5.0
+
+python-dotenv==1.0.0
+pydantic==1.10.9
+# NOTE: do NOT upgrade pydantic to v2, breaks like 6 things, ask me how I know
+
+celery==5.3.1
+redis==4.6.0
+
+boto3==1.26.137
+
+# qr code for inspection certificates, client insisted on this feature at 11pm
+qrcode==7.4.2
+
+pytest==7.4.0
+pytest-flask==1.2.0
+coverage==7.2.7
+
+gunicorn==21.2.0

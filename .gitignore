@@ -1,0 +1,128 @@
+# culvert-cert .gitignore
+# last touched: sometime in april i think? maybe march
+# Reuben keep adding stuff to the repo root i swear to god
+
+# --- secrets / keys / credentials ---
+# these SHOULD be in .env but are they? are they Reuben
+.env
+.env.*
+*.env
+env.local
+config/secrets.yml
+config/secrets.yaml
+secrets/
+credentials.json
+*_credentials.json
+service_account*.json
+
+# google oauth stuff, don't @ me
+token.json
+token_*.json
+gcloud_*.json
+
+# i keep putting this here and someone keeps uncommenting it in prod
+# TODO: ask Fatima if the staging key is rotated yet (ticket #2291, open since october)
+.api_keys
+api_keys.txt
+keys.txt
+
+# --- the xlsx graveyard ---
+# nein. NEIN. none of these belong in git
+*.xlsx
+*.xls
+*.xlsm
+# specifically these. you know who you are.
+# FINAL_v3_USE_THIS_ONE.xlsx
+# permit_data_FINAL.xlsx
+# permit_data_FINAL_real.xlsx
+# permit_data_FINAL_real_v2_REUBEN_EDITS.xlsx
+# Stormwater_Master_List_USE THIS ONE.xlsx
+
+# --- GIS tile cache hell ---
+# seventeen (17) separate tile dump folders. i counted.
+tiles/
+tile_cache/
+tile_dump*/
+gis_cache/
+*.mbtiles
+*.gpkg
+*.tif
+*.tiff
+# не трогай эти файлы, они весят по 4 гигабайта
+*.geotiff
+cache_*/
+map_tiles*/
+osm_*/
+downloaded_tiles*/
+tmp_raster/
+scratch_geo/
+epsg_*/
+*.pbf
+*.mvt
+
+# shapefiles (the WHOLE family, unfortunately)
+*.shp
+*.shx
+*.dbf
+*.prj
+*.sbn
+*.sbx
+*.cpg
+*.qpj
+
+# QGIS project autosaves — nobody wants these
+*.qgs~
+*.bak
+*.qgz.bak
+
+# --- build / runtime junk ---
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+.mypy_cache/
+dist/
+build/
+*.egg-info/
+.eggs/
+
+# node (why do we even have node in this repo, don't answer that)
+node_modules/
+.npm/
+*.log
+
+# --- IDE noise ---
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# --- misc things I keep finding in the repo root somehow ---
+*.zip
+*.tar.gz
+*.7z
+scratch.*
+temp_*
+tmp_*
+OLD_*
+old_*
+BACKUP_*
+# 不要问我为什么有人把备份文件放到git里
+*_old
+*_backup
+*_BACKUP
+*_bak
+
+# Reuben's folder. yes the whole folder.
+reuben_scratch/
+reuben_wip/
+
+# output reports (they get regenerated, that's literally the point)
+output/
+reports/out/
+generated/
+exports/
